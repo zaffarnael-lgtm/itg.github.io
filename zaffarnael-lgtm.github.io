@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurum Auto Detailing</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background-color: #000;
+        color: #dde1e7;
+        overflow-x: hidden;
+    }
+    header {
+        background-color: #001f3f;
+        color: #ffffff;
+        text-align: center;
+        padding: 60px 10px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    header h1 { margin: 0; font-size: 3rem; }
+    nav { text-align: center; background-color: #000; padding: 10px 0; }
+    nav a {
+        color: #dde1e7;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav a:hover { color: #00bfff; }
+    section {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease-out;
+        padding: 50px 20px;
+    }
+    section.visible { opacity: 1; transform: translateY(0); }
+    h2 { color: #00bfff; font-size: 2.5rem; margin-bottom: 25px; text-align: center; }
+    .about, .contact, .services, .reviews { max-width: 900px; text-align: center; line-height: 1.7; }
+    .slider { position: relative; width: 80%; max-width: 900px; overflow: hidden; border-radius: 10px; margin: 20px auto; }
+    .slides { display: flex; transition: transform 0.6s ease; }
+    .slides img { width: 100%; filter: grayscale(100%); border: 2px solid #00bfff; }
+    .slider-buttons { text-align: center; margin-top: 10px; }
+    .slider-buttons button { padding: 10px 20px; margin: 0 5px; border: none; background-color: #001f3f; color: #dde1e7; border-radius: 5px; cursor: pointer; }
+    .slider-buttons button:hover { background-color: #00bfff; color: #000; }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-top: 25px; }
+    .service { background-color: #001f3f; padding: 25px; border-radius: 10px; }
+    .service h3 { color: #00bfff; margin: 0; font-size: 1.5rem; }
+    .service p { margin-top: 10px; font-size: 1.2rem; }
+    .order-btn { display: block; margin: 30px auto; padding: 18px 40px; background-color: #00bfff; color: #000; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.2rem; }
+    .order-btn:hover { background-color: #001f3f; color: #00bfff; border: 2px solid #00bfff; }
+    .review { background-color: #001f3f; padding: 25px; border-radius: 10px; margin-bottom: 20px; font-size: 1.1rem; }
+    .review p { margin: 0; font-style: italic; }
+    .review span { display: block; margin-top: 10px; font-weight: bold; text-align: right; }
+    footer { text-align: center; padding: 20px 0; background-color: #000; color: #dde1e7; }
+
+    /* Additional styling for gallery slider */
+    .product-gallery, .testimonial-grid, .pricing-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 20px; }
+    .product-gallery img { width: 100%; border-radius: 10px; border: 2px solid #00bfff; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Aurum Auto Detailing</h1>
+    <p>Keswick, Edmonton, Alberta</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- Home -->
+<section id="home">
+    <h2>Welcome to Aurum Auto Detailing</h2>
+    <p>Professional car detailing services to keep your vehicle looking its absolute best.</p>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2>About Us</h2>
+    <div class="about">
+        <p>Aurum Auto Detailing is a family-owned business in Keswick, Edmonton. We specialize in high-quality car detailing, ensuring every vehicle is treated with care. Our mission is to make your car look flawless both inside and out.</p>
+        <p>We bring back that fresh-off-the-lot look to your car. Scroll down to see the difference!</p>
+    </div>
+</section>
+
+<!-- Gallery / Before & After Slider -->
+<section id="gallery">
+    <h2>Before & After</h2>
+    <div class="slider">
+        <div class="slides">
+            <img src="https://via.placeholder.com/900x450/000000/00bfff?text=Before+Exterior" alt="Before Exterior">
+            <img src="https://via.placeholder.com/900x450/001f3f/00bfff?text=After+Exterior" alt="After Exterior">
+            <img src="https://via.placeholder.com/900x450/000000/00bfff?text=Before+Interior" alt="Before Interior">
+            <img src="https://via.placeholder.com/900x450/001f3f/00bfff?text=After+Interior" alt="After Interior">
+        </div>
+    </div>
+    <div class="slider-buttons">
+        <button onclick="prevSlide()">Prev</button>
+        <button onclick="nextSlide()">Next</button>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="services">
+        <div class="service"><h3>Basic Detail</h3><p>$100</p></div>
+        <div class="service"><h3>Premium Detail</h3><p>$150</p></div>
+        <div class="service"><h3>Exterior Only</h3><p>$25</p></div>
+        <div class="service"><h3>Interior Only</h3><p>$50</p></div>
+    </div>
+    <a class="order-btn" href="mailto:nael.zaffar@icloud.com?subject=Car%20Detailing%20Order">Order Now</a>
+</section>
+
+<!-- Reviews / Testimonials -->
+<section id="reviews">
+    <h2>Customer Reviews</h2>
+    <div class="review"><p>"My car looks brand new! Highly recommend Aurum Auto Detailing."</p><span>- Sarah W.</span></div>
+    <div class="review"><p>"Amazing service and attention to detail. Will come back again!"</p><span>- James L.</span></div>
+    <div class="review"><p>"Fast, professional, and affordable. My interior has never been cleaner."</p><span>- Priya K.</span></div>
+    <div class="review"><p>"Best car detailing experience ever. The team is friendly and thorough."</p><span>- Michael T.</span></div>
+</section>
+
+<!-- Products -->
+<section id="products">
+    <h2>Premium Detailing Products</h2>
+    <div class="product-gallery">
+        <img src="https://via.placeholder.com/300x200/001f3f/00bfff?text=Microfiber+Towel" alt="Microfiber Towel">
+        <img src="https://via.placeholder.com/300x200/001f3f/00bfff?text=Detailing+Brush" alt="Detailing Brush">
+        <img src="https://via.placeholder.com/300x200/001f3f/00bfff?text=Foam+Spray" alt="Foam Spray">
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact">
+        <p>Email: nael.zaffar@icloud.com</p>
+        <p>Phone: (780) 680-0206</p>
+        <p>Address: Keswick, Edmonton, Alberta</p>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 Aurum Auto Detailing
+</footer>
+
+<script>
+// Scroll animation
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1 });
+sections.forEach(section => observer.observe(section));
+
+// Slider functionality
+let currentIndex = 0;
+const slides = document.querySelector('.slides');
+const totalSlides = slides.children.length;
+
+function showSlide(index) {
+    if(index < 0) index = totalSlides - 1;
+    if(index >= totalSlides) index = 0;
+    slides.style.transform = 'translateX(' + (-index * 100) + '%)';
+    currentIndex = index;
+}
+
+function nextSlide() { showSlide(currentIndex + 1); }
+function prevSlide() { showSlide(currentIndex - 1); }
+</script>
+
+</body>
+</html>
